@@ -76,9 +76,9 @@
                         <a class="hero-card hero-card-yori" href="#yorijori">
                                 <span class="hero-card-date">2026.04–06</span>
                                 <strong>요리조리</strong>
-                                <span class="hero-card-role">레시피 DB · 영수증 저장</span>
-                                <span class="hero-card-result">영수증에서 식재료만 뽑아 저장</span>
-                                <span class="hero-card-chips"><i>Express</i><i>MySQL</i><i>Gemini</i></span>
+                                <span class="hero-card-role">레시피 조회 · 영수증 저장</span>
+                                <span class="hero-card-result">카테고리·재료로 레시피 조회, 영수증 재료 저장</span>
+                                <span class="hero-card-chips"><i>Express</i><i>MySQL</i><i>AWS Lambda</i></span>
                                 <span class="hero-shot shot-yori" aria-hidden="true">
                                     <span class="shot-note">화면 예시</span>
                                     <span class="shot-panel shot-back shot-phone">
@@ -89,7 +89,7 @@
                                         <span class="shot-recipe"><i>🍳</i><b>냉장고 털이 볶음밥</b><small>15분 · 쉬움</small></span>
                                     </span>
                                     <span class="shot-panel shot-front shot-phone">
-                                        <span class="shot-top"><b>영수증</b><i>식재료만</i></span>
+                                        <span class="shot-top"><b>영수증</b><i>분석 결과</i></span>
                                         <span class="shot-item"><b>계란</b><em></em></span>
                                         <span class="shot-item"><b>대파</b><em></em></span>
                                         <span class="shot-item"><b>두부</b><em></em></span>
@@ -216,15 +216,15 @@
                     <div class="summary">
                         <section class="summary-card" data-summary="role">
                             <h4>역할</h4>
-                            <p>레시피 DB, 영수증 저장</p>
+                            <p>레시피 조회 API, 영수증 재료 저장</p>
                         </section>
                         <section class="summary-card" data-summary="stack">
                             <h4>기술</h4>
-                            <p>Express, MySQL, Gemini, 식품안전나라 데이터</p>
+                            <p>Express, MySQL, AWS Lambda</p>
                         </section>
                         <section class="summary-card" data-summary="result">
                             <h4>결과</h4>
-                            <p>공공 레시피를 카테고리·재료로 조회하고, 영수증에서 식재료만 뽑아 유통기한과 함께 저장</p>
+                            <p>레시피를 카테고리·이름·재료로 조회하고, 영수증 분석 결과를 재료 테이블에 저장</p>
                         </section>
                     </div>
 
@@ -233,32 +233,32 @@
                         <details class="row" open>
                             <summary>담당 기능</summary>
                             <div class="row-body">
-                                <div class="feature"><strong>레시피 저장과 조회</strong><p>MySQL 스키마와 서버를 추가했습니다. 식품안전나라 조리법의 이름, 재료, 단계를 테이블에 넣고 카테고리와 재료 이름으로 조회합니다.</p></div>
-                                <div class="feature"><strong>영수증에서 식재료만 추출</strong><p>사진을 Gemini에 보내 식재료 이름과 개수를 받습니다. 봉투·할인 같은 비식품은 빼고 카테고리는 다섯 가지 중 하나로 맞춥니다. 식재료가 없으면 저장하지 않습니다.</p></div>
-                                <div class="feature"><strong>카테고리와 유통기한 추정</strong><p>재료 이름을 다시 보내면 카테고리와 보관 일수를 추정합니다. 확인한 재료는 유통기한 날짜와 함께 재료 테이블에 저장합니다.</p></div>
+                                <div class="feature"><strong>레시피 조회 API</strong><p>레시피, 재료, 조리 단계를 MySQL 테이블로 나눠 두고 카테고리나 이름·재료 이름 검색으로 조회합니다. 랜덤 추천, 인기 목록, 레시피 하나의 상세, 리뷰 등록도 있습니다.</p></div>
+                                <div class="feature"><strong>영수증 사진을 받아 재료로 저장</strong><p>사진을 받아 분석 서비스(AWS Lambda)에 보내 식재료 이름과 개수를 받습니다. 저장 요청이 오면 그 목록을 재료 테이블에 넣습니다.</p></div>
+                                <div class="feature"><strong>냉장고 재료 목록 저장</strong><p>사용자별 냉장고 재료 목록을 조회하고 저장하는 API를 두었습니다.</p></div>
                             </div>
                         </details>
                         <details class="row">
                             <summary>사용 기술</summary>
                             <div class="row-body">
-                                <div><strong>Express · MySQL</strong><p>레시피(이름·재료·단계)와 보관 재료를 저장하고 카테고리·재료 이름으로 조회</p></div>
-                                <div><strong>Gemini</strong><p>영수증 사진에서 식재료 이름과 개수를 받고, 카테고리와 보관 일수를 추정</p></div>
-                                <div><strong>식품안전나라 데이터</strong><p>레시피 원본(조리법 이름, 재료, 단계)</p></div>
+                                <div><strong>Express</strong><p>레시피, 카테고리, 영수증, 냉장고 API를 나눠 제공하는 서버</p></div>
+                                <div><strong>MySQL</strong><p>레시피·재료·단계와 사용자 재료, 리뷰를 저장하고 카테고리·이름·재료 이름으로 조회</p></div>
+                                <div><strong>AWS Lambda</strong><p>영수증 사진을 보내 식재료 이름과 개수를 받는 분석 서비스</p></div>
                             </div>
                         </details>
                         <details class="row">
                             <summary>문제와 해결</summary>
                             <div class="row-body">
-                                <div class="case"><strong>공공 조리법을 앱에서 바로 조회할 수 없었다</strong><p class="case-line problem"><span class="case-label">문제</span><span class="case-text">식품안전나라 응답은 조리법 이름, 긴 재료 문장, 단계 이미지가 따로 있어 화면이 필요한 재료 목록과 순서 있는 단계와 달랐습니다.</span></p><p class="case-line solve"><span class="case-label">해결</span><span class="case-text">재료와 단계를 나눠 저장하고, 카테고리와 재료 이름으로 조회하는 API를 만들었습니다. 탐색 화면이 비던 문제는 응답을 화면 형식에 맞게 읽도록 고쳤습니다.</span></p></div>
-                                <div class="case"><strong>영수증 문구를 그대로 냉장고에 넣을 수 없었다</strong><p class="case-line problem"><span class="case-label">문제</span><span class="case-text">영수증에는 봉투, 할인, 포인트가 함께 있고 식재료에도 유통기한 날짜가 없습니다.</span></p><p class="case-line solve"><span class="case-label">해결</span><span class="case-text">식재료만 남기고 카테고리를 다섯 가지로 제한합니다. 이름을 고치면 카테고리와 보관 일수를 다시 추정하고, 확인한 뒤에만 유통기한과 함께 저장합니다.</span></p></div>
+                                <div class="case"><strong>나뉘어 저장된 레시피를 화면이 한 번에 받아야 했다</strong><p class="case-line problem"><span class="case-label">문제</span><span class="case-text">레시피는 이름, 재료, 조리 단계가 서로 다른 테이블에 있어 그대로는 화면이 쓰기 어려웠습니다.</span></p><p class="case-line solve"><span class="case-label">해결</span><span class="case-text">한 번의 조회로 재료 목록, 핵심 재료 목록, 순서 있는 단계를 묶어 레시피 하나의 응답으로 내려줍니다.</span></p></div>
+                                <div class="case"><strong>영수증 분석 결과를 그대로 저장하기 어려웠다</strong><p class="case-line problem"><span class="case-label">문제</span><span class="case-text">분석 결과에는 이름이 빈 항목이나 개수가 없는 항목이 섞일 수 있습니다.</span></p><p class="case-line solve"><span class="case-label">해결</span><span class="case-text">저장할 때 이름이 빈 항목은 건너뛰고, 개수가 없으면 1로 넣습니다.</span></p></div>
                             </div>
                         </details>
                         <details class="row">
                             <summary>검증과 실패 처리</summary>
                             <div class="row-body">
-                                <p>영수증에서 식재료가 하나도 나오지 않으면 저장하지 않습니다.</p>
-                                <p>봉투·할인 같은 비식품은 제외하고, 카테고리는 다섯 가지 중 하나로 제한합니다.</p>
-                                <p>이름을 고치면 카테고리와 보관 일수를 다시 추정하고, 사용자가 확인한 뒤에만 유통기한 날짜와 함께 저장합니다.</p>
+                                <p>영수증 사진이 없으면 분석하지 않고 오류로 돌려보냅니다. 사진 크기는 10MB까지 받습니다.</p>
+                                <p>저장할 재료 목록이 비어 있으면 저장하지 않고 오류로 돌려보냅니다.</p>
+                                <p>분석 서비스 호출이나 저장이 실패하면 서버 로그를 남기고 오류 메시지를 응답합니다.</p>
                             </div>
                         </details>
                         <details class="row">
@@ -270,13 +270,13 @@
                     </div>
 
                     <div class="flow" aria-label="레시피 흐름">
-                        <span class="flow-node">식품안전나라</span><span class="flow-arrow" aria-hidden="true">→</span>
-                        <span class="flow-node">MySQL 레시피</span><span class="flow-arrow" aria-hidden="true">→</span>
-                        <span class="flow-node">조회 API</span>
+                        <span class="flow-node">레시피·재료·단계 테이블</span><span class="flow-arrow" aria-hidden="true">→</span>
+                        <span class="flow-node">조회 API</span><span class="flow-arrow" aria-hidden="true">→</span>
+                        <span class="flow-node">레시피 응답</span>
                     </div>
                     <div class="flow" aria-label="영수증 흐름">
                         <span class="flow-node">영수증 사진</span><span class="flow-arrow" aria-hidden="true">→</span>
-                        <span class="flow-node">식재료·유통기한</span><span class="flow-arrow" aria-hidden="true">→</span>
+                        <span class="flow-node">AWS Lambda 분석</span><span class="flow-arrow" aria-hidden="true">→</span>
                         <span class="flow-node">재료 저장</span>
                     </div>
                 </article>

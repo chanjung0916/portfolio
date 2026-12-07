@@ -14,7 +14,7 @@
 | 프로젝트 | 맡은 일 | 기술 | 링크 |
 | --- | --- | --- | --- |
 | 모이고 (2026.09–10) | 시세 조회 API, 캔들 집계 | FastAPI, 토스 시세·네이버 뉴스 API, 일봉 저장 | [GitHub](https://github.com/puri0822-new/moigo.git) · [데모](https://moigo-design.vercel.app/dashboard) |
-| 요리조리 (2026.04–06) | 레시피 DB·영수증 저장 | Express, MySQL, Gemini | [GitHub](https://github.com/puri0822/FRAME_-.git) |
+| 요리조리 (2026.04–06) | 레시피 조회 API, 영수증 재료 저장 | Express, MySQL, AWS Lambda | [GitHub](https://github.com/puri0822/FRAME_-.git) |
 
 두 프로젝트 모두 팀 서비스이며, 사이트에는 서버에서 맡은 기능만 적었습니다.
 
