@@ -228,7 +228,7 @@ test("skill phrase next to the name", () => {
 });
 
 test("readability: features numbered, cases split into problem/solution", () => {
-  const counts = { moigo: { feature: 4, caseN: 3 }, yorijori: { feature: 3, caseN: 2 } };
+  const counts = { moigo: { feature: 6, caseN: 5 }, yorijori: { feature: 3, caseN: 2 } };
   for (const b of projectBlocks()) {
     const id = b.includes('id="moigo"') ? "moigo" : "yorijori";
     const feat = (b.match(/<summary>담당 기능<\/summary>[\s\S]*?<\/details>/) || [""])[0];
@@ -247,7 +247,7 @@ test("readability: features numbered, cases split into problem/solution", () => 
 
 test("case text is one wrapped block (inline code stays in the sentence)", () => {
   const lines = html.match(/<p class="case-line (?:problem|solve)">[\s\S]*?<\/p>/g) || [];
-  assert.equal(lines.length, 10);
+  assert.equal(lines.length, 14);
   for (const l of lines) assert.match(l, /<span class="case-text">[\s\S]*<\/span><\/p>$/);
 });
 
