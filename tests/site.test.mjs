@@ -215,7 +215,7 @@ test("about sits above the banner in the first screen", () => {
   assert.ok(h.includes('id="about"'), "about lives inside hero");
   assert.ok(h.indexOf('id="about"') < h.indexOf('class="hero-carousel"'), "about before carousel");
   assert.ok(h.indexOf("<h1") < h.indexOf('id="about"'), "name first");
-  for (const t of ["신구대학교 IT소프트웨어과", "2027년 3월 예정", "백엔드"]) assert.ok(h.includes(t), t);
+  for (const t of ["신구대학교 IT소프트웨어과", "2027년 3월 졸업 예정", "백엔드", "정보처리산업기사"]) assert.ok(h.includes(t), t);
   assert.ok(!html.includes('<section id="about"'), "old standalone about section removed");
   assert.ok(!read("css/sections.css").includes(".about-card"), "old about css removed");
 });
